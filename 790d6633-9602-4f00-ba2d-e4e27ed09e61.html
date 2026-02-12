@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan | Professional Portfolio</title>
+    <meta name="description" content="Professional portfolio showcasing skills, projects, and experience with advanced animations and transitions">
+    <meta name="keywords" content="portfolio, web developer, designer, projects, skills, contact">
+    <meta name="author" content="Alex Morgan">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        secondary: "#7c3aed",
+                        accent: "#f59e0b",
+                        dark: "#1e293b",
+                        light: "#f8fafc"
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'slide-in-left': 'slideInLeft 0.8s ease-out',
+                        'slide-in-right': 'slideInRight 0.8s ease-out',
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'scale-up': 'scaleUp 0.5s ease-out',
+                        'bounce-slow': 'bounce 2s infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-100px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        scaleUp: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #2563eb;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #2563eb }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-inter">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-primary hover:text-secondary transition-colors duration-300" onclick="event.preventDefault(); scrollToSection('hero')">
+                    <span class="text-gradient">AM</span> Portfolio
+                </a>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link" onclick="event.preventDefault(); scrollToSection('about')">About</a>
+                    <a href="#skills" class="nav-link" onclick="event.preventDefault(); scrollToSection('skills')">Skills</a>
+                    <a href="#projects" class="nav-link" onclick="event.preventDefault(); scrollToSection('projects')">Projects</a>
+                    <a href="#experience" class="nav-link" onclick="event.preventDefault(); scrollToSection('experience')">Experience</a>
+                    <a href="#contact" class="nav-link" onclick="event.preventDefault(); scrollToSection('contact')">Contact</a>
+                </div>
+                
+                <button class="md:hidden text-dark" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden mt-4 space-y-4" id="mobile-menu">
+                <a href="#about" class="block nav-link" onclick="event.preventDefault(); scrollToSection('about')">About</a>
+                <a href="#skills" class="block nav-link" onclick="event.preventDefault(); scrollToSection('skills')">Skills</a>
+                <a href="#projects" class="block nav-link" onclick="event.preventDefault(); scrollToSection('projects')">Projects</a>
+                <a href="#experience" class="block nav-link" onclick="event.preventDefault(); scrollToSection('experience')">Experience</a>
+                <a href="#contact" class="block nav-link" onclick="event.preventDefault(); scrollToSection('contact')">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center gradient-bg text-white pt-20">
+        <div class="container mx-auto px-6 py-20 text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="floating-element mb-8">
+                    <img src="https://picsum.photos/200?random=1" alt="Alex Morgan" class="w-48 h-48 rounded-full mx-auto border-4 border-white/30 shadow-2xl">
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
+                    Alex <span class="text-accent">Morgan</span>
+                </h1>
+                
+                <div class="typewriter text-2xl md:text-3xl font-light mb-8">
+                    Full Stack Developer & UI/UX Designer
+                </div>
+                
+                <p class="text-xl mb-12 opacity-90 animate-slide-in-left">
+                    Creating beautiful, functional web experiences with modern technologies
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center animate-slide-in-right">
+                    <a href="#projects" class="bg-white text-primary px-8 py-4 rounded-full font-semibold text-lg hover:bg-primary hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg" onclick="event.preventDefault(); scrollToSection('projects')">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="border-2 border-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105" onclick="event.preventDefault(); scrollToSection('contact')">
+                        Get In Touch
+                    </a>
+                </div>
+                
+                <div class="mt-20 animate-bounce-slow">
+                    <a href="#about" onclick="event.preventDefault(); scrollToSection('about')">
+                        <i class="fas fa-chevron-down text-3xl opacity-70 hover:opacity-100 transition-opacity"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-dark">
+                About <span class="text-primary">Me</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-in-left">
+                    <div class="relative">
+                        <img src="https://picsum.photos/500/600?random=2" alt="About Alex Morgan" class="rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-2xl shadow-xl">
+                            <div class="text-3xl font-bold">5+</div>
+                            <div class="text-sm">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-slide-in-right">
+                    <h3 class="text-3xl font-bold mb-6">Passionate Developer & Designer</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        I'm a passionate full-stack developer with over 5 years of experience creating 
+                        innovative web solutions. My expertise spans across modern JavaScript frameworks, 
+                        responsive design, and scalable backend architectures.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        I believe in creating digital experiences that are not only visually stunning 
+                        but also highly functional and user-friendly. Every project is an opportunity 
+                        to solve problems and create value.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-code text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">Web Development</div>
+                                <div class="text-sm text-gray-500">Full Stack</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-paint-brush text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">UI/UX Design</div>
+                                <div class="text-sm text-gray-500">User Centric</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-flex items-center text-primary font-semibold hover:text-secondary transition-colors duration-300" onclick="event.preventDefault(); scrollToSection('contact')">
+                        Let's Connect
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-dark">
+                My <span class="text-primary">Skills</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Technical Skills -->
+                <div class="animate-fade-in">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i class="fas fa-laptop-code text-primary mr-3"></i>
+                        Technical Skills
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">JavaScript/TypeScript</span>
+                                <span class="text-primary font-bold">95%</span>
+                            </div>
+                            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary skill-bar" data-width="95"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">React & Vue.js</span>
+                                <span class="text-primary font-bold">90%</span>
+                            </div>
+                            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary skill-bar" data-width="90"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Node.js & Express</span>
+                                <span class="text-primary font-bold">88%</span>
+                            </div>
+                            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary skill-bar" data-width="88"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">UI/UX Design</span>
+                                <span class="text-primary font-bold">92%</span>
+                            </div>
+                            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary skill-bar" data-width="92"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Soft Skills -->
+                <div class="animate-fade-in" style="animation-delay: 0.2s">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i class="fas fa-users text-secondary mr-3"></i>
+                        Professional Skills
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-comments text-primary text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2">Communication</h4>
+                            <p class="text-gray-600">Clear and effective team collaboration</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                            <div class="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-lightbulb text-secondary text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2">Problem Solving</h4>
+                            <p class="text-gray-600">Creative solutions for complex challenges</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                            <div class="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-tasks text-accent text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2">Project Management</h4>
+                            <p class="text-gray-600">Efficient workflow and deadline management</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-sync-alt text-primary text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2">Adaptability</h4>
+                            <p class="text-gray-600">Quick learning and technology adoption</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-dark">
+                Featured <span class="text-primary">Projects</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden animate-scale-up">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/250?random=3" alt="E-commerce Platform" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            React
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">E-commerce Platform</h3>
+                        <p class="text-gray-600 mb-4">
+                            A full-featured online shopping platform with real-time inventory management and secure payment processing.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">React</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">Node.js</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">MongoDB</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">Stripe</span>
+                        </div>
+                        <a href="#" class="text-primary font-semibold hover:text-secondary transition-colors duration-300 inline-flex items-center">
+                            View Details
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden animate-scale-up" style="animation-delay: 0.1s">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/250?random=4" alt="Task Management App" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-secondary text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Vue.js
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Task Management App</h3>
+                        <p class="text-gray-600 mb-4">
+                            Collaborative project management tool with real-time updates, team collaboration, and progress tracking.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">Vue.js</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">Firebase</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">Tailwind</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">WebSocket</span>
+                        </div>
+                        <a href="#" class="text-primary font-semibold hover:text-secondary transition-colors duration-300 inline-flex items-center">
+                            View Details
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden animate-scale-up" style="animation-delay: 0.2s">
+                    <div class="relative overflow-hidden">
+                        <img src="https://picsum.photos/400/250?random=5" alt="Health & Fitness Tracker" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Mobile App
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Health & Fitness Tracker</h3>
+                        <p class="text-gray-600 mb-4">
+                            Mobile application for tracking workouts, nutrition, and health metrics with AI-powered recommendations.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">React Native</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">GraphQL</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">AWS</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">Machine Learning</span>
+                        </div>
+                        <a href="#" class="text-primary font-semibold hover:text-secondary transition-colors duration-300 inline-flex items-center">
+                            View Details
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center bg-primary text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-secondary transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    View All Projects
+                    <i class="fas fa-external-link-alt ml-3"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-dark">
+                Work <span class="text-primary">Experience</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline -->
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20 hidden md:block"></div>
+                    
+                    <!-- Experience 1 -->
+                    <div class="mb-12 md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg animate-slide-in-left">
+                                <div class="text-sm text-primary font-semibold mb-2">2021 - Present</div>
+                                <h3 class="text-xl font-bold mb-2">Senior Full Stack Developer</h3>
+                                <div class="text-secondary font-semibold mb-3">TechVision Inc.</div>
+                                <p class="text-gray-600">
+                                    Lead development of enterprise web applications using React, Node.js, and cloud services.
+                                    Managed team of 5 developers and improved application performance by 40%.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex md:w-1/2 md:pl-12 justify-center">
+                            <div class="w-4 h-4 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                        </div>
+                        <div class="md:hidden">
+                            <div class="w-4 h-4 bg-primary rounded-full border-4 border-white shadow-lg mx-auto mb-6"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <!-- Empty on left side -->
+                        </div>
+                    </div>
+                    
+                    <!-- Experience 2 -->
+                    <div class="mb-12 md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12">
+                            <!-- Empty on right side -->
+                        </div>
+                        <div class="hidden md:flex md:w-1/2 md:pl-12 justify-center">
+                            <div class="w-4 h-4 bg-secondary rounded-full border-4 border-white shadow-lg"></div>
+                        </div>
+                        <div class="md:hidden">
+                            <div class="w-4 h-4 bg-secondary rounded-full border-4 border-white shadow-lg mx-auto mb-6"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg animate-slide-in-right">
+                                <div class="text-sm text-secondary font-semibold mb-2">2019 - 2021</div>
+                                <h3 class="text-xl font-bold mb-2">Frontend Developer</h3>
+                                <div class="text-primary font-semibold mb-3">Digital Solutions Co.</div>
+                                <p class="text-gray-600">
+                                    Developed responsive web applications using Vue.js and modern CSS frameworks.
+                                    Collaborated with design teams to implement pixel-perfect UI components.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience 3 -->
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg animate-slide-in-left">
+                                <div class="text-sm text-accent font-semibold mb-2">2017 - 2019</div>
+                                <h3 class="text-xl font-bold mb-2">Web Developer</h3>
+                                <div class="text-secondary font-semibold mb-3">StartUp Ventures</div>
+                                <p class="text-gray-600">
+                                    Built and maintained client websites using WordPress and custom PHP solutions.
+                                    Implemented SEO best practices and improved site performance metrics.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex md:w-1/2 md:pl-12 justify-center">
+                            <div class="w-4 h-4 bg-accent rounded-full border-4 border-white shadow-lg"></div>
+                        </div>
+                        <div class="md:hidden">
+                            <div class="w-4 h-4 bg-accent rounded-full border-4 border-white shadow-lg mx-auto mb-6"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <!-- Empty on left side -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-dark">
+                Get In <span class="text-primary">Touch</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="animate-slide-in-left">
+                    <h3 class="text-2xl font-bold mb-8">Let's Work Together</h3>
+                    <p class="text-gray-600 mb-8">
+                        I'm always open to discussing new opportunities, creative projects, 
+                        or just having a friendly chat about technology and design.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Email</div>
+                                <a href="mailto:alex@example.com" class="text-gray-600 hover:text-primary transition-colors">alex@example.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Phone</div>
+                                <a href="tel:+1234567890" class="text-gray-600 hover:text-primary transition-colors">+1 (234) 567-890</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Location</div>
+                                <div class="text-gray-600">San Francisco, CA</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold text-lg mb-4">Connect with me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 transform hover:scale-110">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-400 hover:text-white transition-all duration-300 transform hover:scale-110">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-800 hover:text-white transition-all duration-300 transform hover:scale-110">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-pink-500 hover:text-white transition-all duration-300 transform hover:scale-110">
+                                <i class="fab fa-dribbble text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="animate-slide-in-right">
+                    <form id="contactForm" class="bg-gray-50 p-8 rounded-2xl shadow-lg">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 font-semibold mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300" placeholder="What is this regarding?" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 resize-none" placeholder="Your message here..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-4 rounded-lg font-semibold text-lg hover:bg-secondary transition-all duration-300 transform hover:scale-[1.02] shadow-lg">
+                            Send Message
+                            <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                        
+                        <div id="formMessage" class="mt-4 text-center hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold hover:text-accent transition-colors duration-300" onclick="event.preventDefault(); scrollToSection('hero')">
+                        <span class="text-gradient">AM</span> Portfolio
+                    </a>
+                    <p class="text-gray-400 mt-2">Creating digital experiences that matter</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#about" class="text-gray-400 hover:text-white transition-colors duration-300" onclick="event.preventDefault(); scrollToSection('about')">About</a>
+                    <a href="#skills" class="text-gray-400 hover:text-white transition-colors duration-300" onclick="event.preventDefault(); scrollToSection('skills')">Skills</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white transition-colors duration-300" onclick="event.preventDefault(); scrollToSection('projects')">Projects</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-300" onclick="event.preventDefault(); scrollToSection('contact')">Contact</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Alex Morgan. All rights reserved.</p>
+                <p class="mt-2">Designed and developed with <i class="fas fa-heart text-red-500"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg hover:bg-secondary transition-all duration-300 transform hover:scale-110 hidden">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Define data at the beginning
+        const navigationItems = [
+            { "id": 1, "label": "About", "section": "about" },
+            { "id": 2, "label": "Skills", "section": "skills" },
+            { "id": 3, "label": "Projects", "section": "projects" },
+            { "id": 4, "label": "Experience", "section": "experience" },
+            { "id": 5, "label": "Contact", "section": "contact" }
+        ];
+
+        const skillsData = [
+            { "name": "JavaScript/TypeScript", "percentage": 95 },
+            { "name": "React & Vue.js", "percentage": 90 },
+            { "name": "Node.js & Express", "percentage": 88 },
+            { "name": "UI/UX Design", "percentage": 92 }
+        ];
+
+        const projectsData = [
+            {
+                "id": 1,
+                "title": "E-commerce Platform",
+                "description": "A full-featured online shopping platform with real-time inventory management and secure payment processing.",
+                "tags": ["React", "Node.js", "MongoDB", "Stripe"],
+                "image": "https://picsum.photos/400/250?random=3",
+                "category": "React"
+            },
+            {
+                "id": 2,
+                "title": "Task Management App",
+                "description": "Collaborative project management tool with real-time updates, team collaboration, and progress tracking.",
+                "tags": ["Vue.js", "Firebase", "Tailwind", "WebSocket"],
+                "image": "https://picsum.photos/400/250?random=4",
+                "category": "Vue.js"
+            },
+            {
+                "id": 3,
+                "title": "Health & Fitness Tracker",
+                "description": "Mobile application for tracking workouts, nutrition, and health metrics with AI-powered recommendations.",
+                "tags": ["React Native", "GraphQL", "AWS", "Machine Learning"],
+                "image": "https://picsum.photos/400/250?random=5",
+                "category": "Mobile App"
+            }
+        ];
+
+        const experienceData = [
+            {
+                "id": 1,
+                "period": "2021 - Present",
+                "title": "Senior Full Stack Developer",
+                "company": "TechVision Inc.",
+                "description": "Lead development of enterprise web applications using React, Node.js, and cloud services. Managed team of 5 developers and improved application performance by 40%.",
+                "color": "primary"
+            },
+            {
+                "id": 2,
+                "period": "2019 - 2021",
+                "title": "Frontend Developer",
+                "company": "Digital Solutions Co.",
+                "description": "Developed responsive web applications using Vue.js and modern CSS frameworks. Collaborated with design teams to implement pixel-perfect UI components.",
+                "color": "secondary"
+            },
+            {
+                "id": 3,
+                "period": "2017 - 2019",
+                "title": "Web Developer",
+                "company": "StartUp Ventures",
+                "description": "Built and maintained client websites using WordPress and custom PHP solutions. Implemented SEO best practices and improved site performance metrics.",
+                "color": "accent"
+            }
+        ];
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const backToTopBtn = document.getElementById('backToTop');
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const skillBars = document.querySelectorAll('.skill-bar');
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate skill bars on scroll
+            animateSkillBars();
+            
+            // Initialize scroll animations
+            initScrollAnimations();
+            
+            // Add active class to current section in navigation
+            updateActiveNavLink();
+        });
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = this.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fas fa-bars text-xl';
+            } else {
+                icon.className = 'fas fa-times text-xl';
+            }
+        });
+
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.querySelector('i').className = 'fas fa-bars text-xl';
+                }
+                
+                window.scrollTo({
+                    top: section.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('hidden');
+                backToTopBtn.classList.add('animate-fade-in');
+            } else {
+                backToTopBtn.classList.add('hidden');
+            }
+            
+            // Update active navigation link
+            updateActiveNavLink();
+        });
+
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animate skill bars when in viewport
+        function animateSkillBars() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillBar = entry.target;
+                        const width = skillBar.getAttribute('data-width');
+                        skillBar.style.width = width + '%';
+                        observer.unobserve(skillBar);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            skillBars.forEach(bar => {
+                observer.observe(bar);
+            });
+        }
+
+        // Initialize scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            animatedElements.forEach(el => observer.observe(el));
+        }
+
+        // Update active navigation link based on scroll position
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-primary', 'font-semibold');
+                        link.classList.add('text-gray-600');
+                        if (link.getAttribute('href') === '#' + sectionId) {
+                            link.classList.remove('text-gray-600');
+                            link.classList.add('text-primary', 'font-semibold');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Contact form submission
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Simple validation
+            if (!formData.name || !formData.email || !formData.message) {
+                showFormMessage('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Simulate form submission
+            showFormMessage('Sending message...', 'info');
+            
+            setTimeout(() => {
+                // In a real application, you would send the data to a server here
+                showFormMessage('Message sent successfully! I\'ll get back to you soon.', 'success');
+                contactForm.reset();
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+
+        function showFormMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = 'mt-4 text-center';
+            
+            switch(type) {
+                case 'success':
+                    formMessage.classList.add('text-green-600');
+                    break;
+                case 'error':
+                    formMessage.classList.add('text-red-600');
+                    break;
+                case 'info':
+                    formMessage.classList.add('text-blue-600');
+                    break;
+            }
+            
+            formMessage.classList.remove('hidden');
+        }
+
+        // Add hover effects to navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('text-primary')) {
+                    this.classList.add('text-secondary');
+                }
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('text-primary')) {
+                    this.classList.remove('text-secondary');
+                }
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroSection = document.getElementById('hero');
+            if (heroSection) {
+                const rate = scrolled * -0.5;
+                heroSection.style.backgroundPosition = 'center ' + rate + 'px';
+            }
+        });
+
+        // Add animation to project cards on hover
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) rotateX(5deg)';
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) rotateX(0)';
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Add typing animation to hero text
+        function initTypingAnimation() {
+            const heroText = document.querySelector('.typewriter');
+            if (heroText) {
+                // Reset animation
+                heroText.style.animation = 'none';
+                setTimeout(() => {
+                    heroText.style.animation = 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite';
+                }, 10);
+            }
+        }
+
+        // Initialize typing animation on page load
+        initTypingAnimation();
+    </script>
+</body>
+</html>
